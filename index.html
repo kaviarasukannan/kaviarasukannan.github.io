@@ -42,5 +42,16 @@ footer{padding:2rem 1.25rem;color:var(--soft)}
 <section id="contact"><h2>Contact</h2><div><p><a href="mailto:kaviarasuk@iisc.ac.in">kaviarasuk@iisc.ac.in</a><br><a href="mailto:kaviarasu.ce@gmail.com">kaviarasu.ce@gmail.com</a></p><p><a href="https://www.linkedin.com/in/kaviarasu-kannan-298b52110">LinkedIn</a>, <a href="https://orcid.org/0009-0001-7404-1994">ORCID</a>, <a href="https://www.scopus.com/authid/detail.uri?authorId=58515148600">Scopus</a></p></div></section>
 </main>
 <footer class="wrap">© 2026 Dr. Kaviarasu Kannan</footer>
+<script>
+const pages = [...document.querySelectorAll('main section')];
+function showPage() {
+  const id = location.hash.slice(1);
+  const current = pages.find(p => p.id === id) || pages[0];
+  pages.forEach(p => p.hidden = p !== current);
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', showPage);
+showPage();
+</script>  
 </body>
 </html>
